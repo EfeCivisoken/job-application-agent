@@ -16,6 +16,8 @@ Claude: everything below is for you. You do the work; the user answers questions
 First read CLAUDE.md, SETUP.md, `config/policy.example.yml` and the example files in `profile/` and `resumes/`. Then tell the user: it takes 45–60 minutes, they can stop
 at any time and say "continue the setup", and the browser you will install is a separate one.
 
+Script names below are short: `policy.py init` means `.venv/bin/python scripts/policy.py init`, from the project folder (Windows without WSL: `.venv/Scripts/python.exe`).
+
 ## Step 1. Installation (you do all of it)
 1. Find the system (`uname -a`) and a Python: try `python3.14`, `python3.13`, `python3.12`, `python3.11`, `python3.10`, `python3`, each with `--version`.
    On a Mac also look in `/opt/homebrew/bin`, `/usr/local/bin` and `/Library/Frameworks/Python.framework/Versions/*/bin`. Need 3.10 or newer.
@@ -56,10 +58,11 @@ Always ask, whatever they chose:
   claims, for example about background checks); other unusual terms? After the preset too: set them to what the user answers here.
 
 Custom also asks: minimum fit 1–5; postings that refuse sponsorship, and postings that do not mention it (only if they need it; answers stay truthful); most applications
-per firm; what kind of employer is worth it; how often to look for new postings; outreach drafts; accounts: may I create accounts on job sites with your email, use "forgot
+per firm; what kind of employer is worth it; how often to look for new postings (only while they have a session open: nothing runs by itself); outreach drafts; accounts: may I create accounts on job sites with your email, use "forgot
 password" there, read confirmation emails through a read-only connector; how many workers in parallel (default 1; each needs about 1 GB of memory and uses up the plan's allowance).
 
 Then say in five lines what you will never do (the fixed floor in CLAUDE.md). Save, run `policy.py check`, and read the choices back in plain words.
+Also set from what you already know: `apply.needs_sponsorship` (step 2; unsure: leave null and note it as an open question) and `search.grad_year`.
 Write `scoring.families` in `config/policy.yml` for their lanes yourself: patterns for job titles, best lane first.
 
 ## Step 5. Answers for forms
@@ -70,12 +73,12 @@ Ask for two or three short things they wrote themself (an email, an essay paragr
 
 ## Step 7. Resume
 Write one lane file per kind of role in `resumes/lanes/`, only from confirmed facts, following `resumes/STYLE.md`. Build to `resumes/send/<lane>/First_Last_Resume.pdf` until it
-prints BUILD OK. Tell them where to click to see it. Change it until they say they approve it. Every sentence must be one they can explain.
+prints BUILD OK. VS Code cannot show a PDF: right-click it in the file list, **Reveal in Finder** (Mac) or **Reveal in File Explorer** (Windows), then double-click it. Change it until they say they approve it. Every sentence must be one they can explain.
 
 ## Step 8. Files
 `tracker.py init`. Create `memory/progress.md`, `NEEDS_ME.md` with an "OPEN TESTS" section on top, and `memory/outcomes.tsv` with the header from `scripts/retro_join.py`.
-Replace the three double-brace placeholders at the top of CLAUDE.md. If there is a `.git` folder: `git update-index --skip-worktree CLAUDE.md`, and `git status` must show
-no personal file.
+Run `lessons.py curate` once: it creates `memory/lessons.md`. Write `profile/me.md`, three lines: name, one line about them (school, degree, graduation), goal (roles, cycle, places).
+CLAUDE.md loads it; do not change CLAUDE.md. If there is a `.git` folder, `git status` must show no personal file.
 
 ## Step 9. Job-site password (only if they allowed accounts)
 Create `.secrets/` and an empty `.secrets/ats_password` (`chmod 700` and `600`). Ask them to open that file in VS Code, type a new password they use nowhere else, and save.

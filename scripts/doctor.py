@@ -109,8 +109,7 @@ def check_profile():
     sent = [f for f in glob.glob(str(ROOT / "resumes/send/*/*.pdf"))]
     report("PASS" if sent else "FAIL", "your finished resume (resumes/send/)", "ask Claude: \"build my resume\"")
     report("PASS" if (ROOT / "data/tracker.csv").exists() else "FAIL", "your list of applications (data/tracker.csv)", "ask Claude: \"continue the setup\"")
-    if "{{NAME}}" in (ROOT / "CLAUDE.md").read_text(encoding="utf-8"):
-        report("FAIL", "CLAUDE.md does not know your name yet", "ask Claude: \"continue the setup\"")
+    report("PASS" if (ROOT / "profile/me.md").exists() else "FAIL", "your name and goal (profile/me.md)", "ask Claude: \"continue the setup\"")
 
 
 def main():

@@ -11,6 +11,7 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m playwright install chromium
 ```
+On Windows without WSL the venv's Python is `.venv\Scripts\python.exe` instead of `.venv/bin/python`, and the browser helper is not supported.
 On Debian/Ubuntu/WSL, if the first line fails: `sudo apt install python3-venv`. If Chromium does not start because of missing libraries:
 `sudo .venv/bin/python -m playwright install-deps chromium`.
 
@@ -48,9 +49,11 @@ chmod 600 .secrets/ats_password
 ```
 
 ## Keep it private
-Your facts, answers, tracker, resumes and passwords are listed in `.gitignore`. Two warnings:
-- CLAUDE.md is a tracked file and will contain your name after setup. With a Git clone, the setup hides that change (`git update-index --skip-worktree CLAUDE.md`); do not commit it to a public copy.
-- Never publish your working copy or upload the folder. To share the project, share the original repository.
+Your facts, answers, tracker, resumes and passwords are listed in `.gitignore`. Your name and goal are in `profile/me.md`, also ignored;
+CLAUDE.md itself stays without personal details.
+
+Never publish your working copy or upload the folder. To share the project, share the original repository.
+
 Back up `profile/`, `config/policy.yml`, `resumes/`, `data/` and `memory/` somewhere private: Git does not do it for you.
 
 ## Problems

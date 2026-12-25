@@ -5,12 +5,17 @@ __pycache__/
 .env*
 browser-profile*/
 .DS_Store
+*Zone.Identifier
+# a resume, letter or transcript dropped in the wrong folder
+*.pdf
+*.doc
+*.docx
 
-config/policy.yml
-config/setup_state.yml
+config/*
+!config/policy.example.yml
+!config/presets/
 profile/*
 !profile/*.example.*
-!profile/.gitkeep
 resumes/*
 !resumes/STYLE.md
 !resumes/lanes/
