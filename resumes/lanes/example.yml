@@ -1,0 +1,61 @@
+# Example lane (invented person). Build it with:
+#   python scripts/build_resume.py resumes/lanes/example.yml --facts profile/facts.example.yml
+lane: example
+sections:
+  - title: Education
+    entries:
+      - org: Example State University
+        org_note: "B.S. Computer Science  ·  Statistics minor"
+        right: Exampleville, ST
+        sub_right: Expected Jun 2029
+        bullets:
+          - "**GPA: 3.50/4.00**  ·  Dean's List, two terms"
+          - "Coursework: Data Structures, Algorithms, Databases, Operating Systems, Probability, Linear Algebra"
+      - org: Sample Community College
+        org_note: "*Dual enrolment*"
+        sub_right: 2024 – 2025
+  - title: Experience
+    entries:
+      - org: Exampleville Transit Lab
+        sub: Data Intern
+        right: Exampleville, ST
+        sub_right: Jun 2026 – Aug 2026
+        bullets:
+          - "Built a forecasting model for bike-share demand at 48 stations in Python (scikit-learn), **cutting mean error by 18%** against the lab's previous spreadsheet method."
+          - "Loaded 2.1M trip records into PostgreSQL with a nightly job."
+          - "Presented the results to 12 city planners."
+      - org: Example State University
+        sub: IT Help Desk Assistant
+        right: Exampleville, ST
+        sub_right: Sep 2025 – Present
+        bullets:
+          - "Automated lab computer setup with PowerShell, **from 40 minutes to 9**."
+          - "Wrote 14 how-to guides, after which repeat password questions fell by a third."
+          - "Solved about 25 support requests a week for students and staff."
+  - title: Projects
+    entries:
+      - org: Pantry Shifts
+        org_note: React, FastAPI, SQLite
+        right: "2026"
+        bullets:
+          - "Developed a volunteer scheduling app that 60 people at a food pantry use every week."
+          - "Added text reminders, which **cut missed shifts from 15% to 6%**."
+      - org: Maze Robot
+        org_note: C, Arduino
+        right: "2025"
+        bullets:
+          - "Programmed a line-following robot in a team of 3 that finished in 41 seconds, 2nd of 16 teams."
+      - org: Weather Kiosk
+        org_note: Python, MQTT, Raspberry Pi
+        right: "2025"
+        bullets:
+          - "Wired 5 sensors to a greenhouse display that refreshes every 10 seconds."
+  - title: Leadership & Awards
+    bulleted: true
+    lines:
+      - "**Workshop lead, Robotics Club** (2025 – Present): $4,000 yearly budget, 35 members"
+      - "**Peer tutor** for Calculus I, 6 students a term (2026)"
+  - title: Skills
+    lines:
+      - "**Programming:** Python (pandas, scikit-learn), C, JavaScript, SQL, PowerShell"
+      - "**Tools:** Git, Linux, PostgreSQL, FastAPI, React, Arduino"

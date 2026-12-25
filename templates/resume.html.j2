@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>{{ h.name }} Resume</title>
+<style>
+  @page { size: Letter; margin: {{ s.margin_v }}in {{ s.margin_h }}in; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Calibri", "Carlito", "Liberation Sans", Arial, sans-serif; font-size: {{ s.font }}pt;
+         line-height: {{ s.lh }}; color: #000;
+         /* no ligatures: they break words in PDF text extraction */
+         font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0; }
+  .name { text-align: center; font-size: {{ s.font + 6 }}pt; font-weight: bold; color: #1F3864; margin: 0; }
+  .contact { text-align: center; margin: 1pt 0 {{ s.gap }}pt; white-space: nowrap; font-size: {{ s.font - 0.5 }}pt; }
+  .contact span + span::before { content: "  |  "; white-space: pre; }
+  h2 { font-size: {{ s.font + 0.5 }}pt; font-weight: bold; color: #1F3864; text-transform: uppercase;
+       border-bottom: 0.75pt solid #1F3864; margin: {{ s.gap }}pt 0 2.5pt; padding-bottom: 1pt; line-height: 1.22; }
+  .head { display: flex; justify-content: space-between; gap: 10pt; }
+  .head .l { flex: 1 1 auto; }
+  .head .r { flex: 0 0 auto; text-align: right; white-space: pre; font-weight: bold; }
+  .entry { margin: 0 0 {{ s.entry_gap }}pt; }
+  .entry + .entry { margin-top: 0; }
+  .org { font-weight: bold; }
+  .title { font-style: italic; }
+  ul { margin: 0; padding-left: 13pt; }
+  li { margin: 0 0 {{ s.li_gap }}pt; padding-left: 1pt; }
+  .line { margin: 0 0 {{ s.li_gap }}pt; }
+</style></head>
+<body>
+<div class="name">{{ h.name }}</div>
+<div class="contact">{% for c in h.contact %}<span>{{ c }}</span>{% endfor %}</div>
+{% for sec in sections %}
+<h2>{{ sec.title }}</h2>
+{% for e in sec.entries or [] %}
+<div class="entry">
+  <div class="head"><div class="l">{% if sec.title == "Education" %}<span class="org">{{ e.org }}</span>{% if e.org_note %}  –  {{ e.org_note | md }}{% endif %}{% else %}<span class="org">{{ e.org }}{% if e.org_note %}  –  {{ e.org_note | md }}{% endif %}</span>{% endif %}{% if e.sub %}, <span class="title">{{ e.sub | md }}</span>{% endif %}</div><div class="r">{{ e.right or '' }}{% if e.right and e.sub_right %}  |  {% endif %}{{ e.sub_right or '' }}</div></div>
+  {% if e.bullets %}<ul>{% for b in e.bullets %}<li>{{ b | md }}</li>{% endfor %}</ul>{% endif %}
+</div>
+{% endfor %}
+{% if sec.bulleted %}<ul>{% for ln in sec.lines or [] %}<li>{{ ln | md }}</li>{% endfor %}</ul>{% else %}{% for ln in sec.lines or [] %}<div class="line">{{ ln | md }}</div>{% endfor %}{% endif %}
+{% endfor %}
+<script>
+const out=[];
+document.querySelectorAll('li, .line').forEach((el,i)=>{
+  const r=document.createRange(); r.selectNodeContents(el);
+  const rects=[...r.getClientRects()].filter(x=>x.width>0);
+  if(!rects.length) return;
+  const lines=[...new Set(rects.map(x=>Math.round(x.bottom)))];
+  const lastB=Math.max(...lines);
+  const lastW=rects.filter(x=>Math.round(x.bottom)===lastB).reduce((a,x)=>Math.max(a,x.right),0)-el.getBoundingClientRect().left;
+  const share=lastW/el.getBoundingClientRect().width;
+  if((lines.length>1 && share<0.1) || lines.length>2) out.push(lines.length+'L last='+Math.round(share*100)+'% :: '+el.textContent.trim().slice(0,70));
+});
+document.querySelectorAll('.head').forEach(el=>{ if(el.getBoundingClientRect().height > parseFloat(getComputedStyle(el).lineHeight)*1.5) out.push('HEADER WRAPS :: '+el.textContent.trim().slice(0,70)); });
+document.body.setAttribute('data-layout', JSON.stringify(out));
+</script>
+</body></html>

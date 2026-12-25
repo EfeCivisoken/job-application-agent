@@ -1,0 +1,41 @@
+# Stock answers for application forms (example, invented). Copy the shape to profile/answers.yml.
+# ASK = nobody has answered this yet: the agent must stop and put the question in NEEDS_ME.md, never guess.
+# Never store here: date of birth, SSN or other ID numbers, passport or visa numbers, bank data.
+first_name: Alex
+last_name: Example
+legal_name: Alex Example
+email: alex@example.edu
+phone: "(555) 555-0142"
+address: "1 Example Street, Exampleville, ST 00000"
+website: https://example.com/alex
+school: Example State University
+degree: Bachelor of Science (B.S.)
+major: Computer Science
+gpa: "3.50"                       # typed exactly; in a dropdown pick the bucket that contains it, never a higher one
+graduation: June 2029
+education_level: "in progress (Bachelor's); if only completed degrees count: high school diploma"
+
+# Work authorisation: truthful, from facts.yml > work_authorization
+work_authorized_now: ASK
+require_sponsorship_now_or_future: ASK
+authorized_for_any_employer_without_restriction: ASK
+
+willing_to_relocate: ASK
+internship_availability: "late May to August 2027"
+salary_expectation: "Open; in line with the posted range"
+how_did_you_hear: "Company careers website"     # truthful: never claim a referral that does not exist
+previously_employed_here: ASK
+relatives_at_company: ASK
+non_compete: ASK
+criminal_record: ASK
+reliable_transportation: ASK
+
+# Voluntary self-identification: the default is to decline every question
+gender: Decline to answer
+race_ethnicity: Decline to answer
+veteran: Decline to answer
+disability: Decline to answer
+
+marketing_opt_in: "No"
+self_ratings: {python: 7, sql: 6, c: 5}         # honest, out of 10, consistent everywhere
+typed_signature: ASK               # may the agent type your name under a standard "the information is true" line?

@@ -1,0 +1,9 @@
+# Turns on everything that is configurable. The fixed floor in CLAUDE.md still applies.
+# The three `terms` lines give up legal rights: setup reads them back to you before saving.
+submit: {mode: auto_submit}
+search: {abroad: true, scan_every: 6h}
+apply: {refuses_sponsorship: apply, unclear_sponsorship: apply, max_per_firm: 5}
+accounts: {create_ats_accounts: true, forgot_password: true, read_verification_email: true}
+terms: {arbitration: true, liability_release: true, other_nonstandard: true}
+limits: {workers: 3, browsers: 3}
+outreach: {drafts: true}

@@ -1,0 +1,57 @@
+# How the agent behaves. Setup copies this to config/policy.yml (gitignored) and fills it from your answers.
+# Change it with:  python scripts/policy.py set section.key=value     Check it with:  python scripts/policy.py check
+# Defaults are the careful choice. The fixed floor in CLAUDE.md is NOT here because it cannot be switched off.
+
+submit:
+  mode: stage_only            # stage_only | trial | auto_submit
+  trial_n: 3                  # trial: how many staged applications you review first
+  trial_done: 0               # maintained by policy.py trial-approve
+  trial_ids: []               # which ones you approved
+  trial_asked: false          # the agent asks about switching only once
+
+search:
+  lanes: [example]            # one resume per lane, most important first
+  levels: [internship]        # internship, new_grad, co_op, program
+  cycles: [Summer 2027]       # allowed values of the tracker's cycle column; [] = anything
+  grad_year: 2029             # flags summer internships in or after this year
+  preferred_locations: ""     # regex, e.g. "chicago|boston|remote"; "" = no preference
+  abroad: false               # look outside your home country
+  scan_every: daily           # manual | daily | 12h | 6h: how often to look for fresh postings
+
+apply:
+  min_fit: 3                  # 1-5, see modes/evaluate.md
+  needs_sponsorship: null     # true | false, from YOUR situation; forms are always answered truthfully
+  refuses_sponsorship: skip   # skip | apply: postings that say they do not sponsor
+  unclear_sponsorship: apply  # skip | apply: postings that say nothing about it
+  max_per_firm: 3             # per cycle, counting what was already sent
+  firm_limits: {}             # stricter own limits of a firm, e.g. {Example Bank: 1}
+  worth_applying: any legitimate employer with a role in my lanes   # in your own words
+  priority_firms: []          # go to the front of the queue
+  blocklist: []               # never apply, never contact (current employer, friends' companies, ...)
+
+accounts:                     # accounts on careers/ATS sites only, never your mailbox or other personal accounts
+  create_ats_accounts: false  # with your email and the dedicated password in .secrets/ats_password
+  forgot_password: false      # may reset the password of those ATS accounts
+  read_verification_email: false   # may read codes and links through a READ-ONLY mail connector
+
+terms:                        # legal terms beyond the standard privacy notice; false = stop and ask you
+  arbitration: false          # disputes go to a private arbitrator instead of court
+  liability_release: false    # you give up claims, e.g. for background checks
+  other_nonstandard: false    # anything else unusual
+
+limits:
+  workers: 1                  # parallel subagents; each one uses up your plan's allowance
+  browsers: 1                 # each Chromium needs roughly 0.5-1 GB of RAM
+
+outreach:
+  drafts: true                # write drafts for you to send; the agent never sends
+
+contact:
+  questions_file: NEEDS_ME.md # everything the agent needs from you, in one batch
+
+scoring:                      # first-pass score by job title: first match wins. Tune these to your lanes.
+  families:
+    - {match: "software (engineer|developer|engineering)|\\bswe\\b", fit: 4, lane: example, label: software engineering}
+    - {match: "data (scien|engineer|analy)|machine learning", fit: 4, lane: example, label: data}
+    - {match: "program|insight|discovery|bootcamp", fit: 3, lane: example, label: student program}
+    - {match: "front.?end|\\bui\\b", fit: 3, lane: example, label: frontend}

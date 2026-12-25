@@ -1,0 +1,101 @@
+# FACT LEDGER (example, everything here is invented). Copy the shape to profile/facts.yml.
+# The only source of truth for resumes, forms and cover letters.
+# status:
+#   VERIFIED  checked against a document (transcript, contract, report, repository); name it in `source`
+#   USER      stated by the user; usable
+#   CHECK     not confirmed yet; must not be used
+#   CONFLICT  versions disagree; only the `use` value may be used
+#   RETIRED   old or wrong; must never be used again
+# Numbers in `source` and `notes` do not count as evidence. Write numbers the way they should appear on the resume.
+
+identity:
+  preferred_name: Alex Example
+  legal_name: Alex Example            # only for fields that ask for the legal name
+  resume_name: ALEX EXAMPLE
+  resume_contact: ["Exampleville, ST", "alex@example.edu", "(555) 555-0142", "example.com/alex"]
+  email: alex@example.edu
+  phone: "(555) 555-0142"
+  status: USER
+
+work_authorization:                   # answer for YOUR real situation; the agent repeats it and never improves it
+  status: USER
+  country_of_study: United States
+  authorized_now: "FILL IN"
+  needs_sponsorship_now_or_future: "FILL IN"
+  authorized_for_any_employer_without_restriction: "FILL IN"   # some student categories are employer-specific: then the answer is No
+
+education:
+  - id: edu_main
+    school: Example State University
+    degree: B.S. Computer Science
+    minor: Statistics
+    dates: Sep 2025 – Jun 2029
+    grad: Jun 2029
+    gpa: "3.50/4.00"
+    honors: "Dean's List, two terms (Fall 2025, Spring 2026)"
+    coursework: Data Structures, Algorithms, Databases, Operating Systems, Probability, Linear Algebra
+    status: VERIFIED
+    source: unofficial transcript
+  - id: edu_dual
+    school: Sample Community College
+    what: dual enrolment during high school
+    dates: 2024 – 2025
+    status: USER
+
+experience:
+  - id: exp_transit
+    org: Exampleville Transit Lab
+    title: Data Intern
+    location: Exampleville, ST
+    dates: Jun 2026 – Aug 2026
+    status: VERIFIED
+    source: internship report
+    facts:
+      - Forecasting model for bike-share demand at 48 stations, in Python (scikit-learn)
+      - Mean error down 18% against the lab's previous spreadsheet method
+      - Loaded 2.1M trip records into PostgreSQL with a nightly job
+      - Results presented to 12 city planners
+  - id: exp_helpdesk
+    org: Example State University
+    title: IT Help Desk Assistant
+    location: Exampleville, ST
+    dates: Sep 2025 – Present
+    status: USER
+    facts:
+      - About 25 support requests a week
+      - Wrote 14 how-to guides; repeat password questions fell by a third
+      - PowerShell script that sets up a lab computer in 9 minutes instead of 40
+    unconfirmed:
+      status: CHECK
+      text: Trained 7 new assistants       # not usable until the user confirms the number
+
+projects:
+  - id: prj_pantry
+    name: Pantry Shifts
+    what: volunteer scheduling web app for a food pantry (React, FastAPI, SQLite)
+    year: 2026
+    facts:
+      - used by 60 volunteers every week
+      - text reminders cut missed shifts from 15% to 6%
+    status: USER
+  - id: prj_robot
+    name: Maze Robot
+    what: line-following robot (C, Arduino), team of 3
+    year: 2025
+    facts:
+      - finished the course in 41 seconds, 2nd of 16 teams
+    status: USER
+  - id: prj_weather
+    name: Weather Kiosk
+    what: Raspberry Pi display for a campus greenhouse (Python, MQTT)
+    year: 2025
+    facts:
+      - reads 5 sensors every 10 seconds
+    status: USER
+
+leadership:
+  - {id: lead_club, text: "Workshop lead, Robotics Club (2025 – Present): $4,000 yearly budget, 35 members", status: USER}
+  - {id: lead_tutor, text: "Peer tutor for Calculus I, 6 students a term (2026)", status: USER}
+  - {id: lead_old, text: "Robotics Club, 50 members", status: RETIRED, notes: counted the mailing list}
+
+availability: {internship: "late May to August 2027", new_grad: "Summer 2029", status: USER}
