@@ -8,7 +8,7 @@ every Submit, or send applications by itself.
 
 **Five steps** (with every click explained in [START_HERE.md](START_HERE.md))
 1. Install VS Code and the Claude Code extension, and sign in.
-2. On the GitHub page: Code → Download ZIP, then unzip it.
+2. On the project's main GitHub page: Code → Download ZIP, then unzip it.
 3. In VS Code: File → Open Folder.
 4. Tell Claude: "Read prompts/SETUP_PROMPT.md and set this project up for me." It installs the rest.
 5. Drop your resume into the `inbox` folder, answer the questions, and read your first three applications word by word.

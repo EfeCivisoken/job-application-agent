@@ -1,10 +1,13 @@
 # Mode: discover
 
 Goal: fresh roles that match `search.*` in the policy, each checked on the official careers page or ATS. Fresh matters most: a role found
-within hours of posting is worth more than ten old ones. Repeat every `search.scan_every`.
+within hours of posting is worth more than ten old ones. At the start of a session,
+scan when the last one (noted in `memory/progress.md`) is older than `search.scan_every`; nothing runs between sessions.
 
 ## Sources
-- Public job-board feeds, no browser needed. Greenhouse `https://boards-api.greenhouse.io/v1/boards/<slug>/jobs`, Lever
+- Start with names: the user's priority firms, then a web search for employers in each lane, place and cycle ("<role> intern <cycle> <city>").
+  Search results are leads only. Find each firm's official careers page; its Apply links usually show the ATS and the slug used below.
+- Public job-board feeds, read with `browser.py goto <feed>` and `text --max 20000` (long boards are cut off there: use the normal board page and `links intern`). Greenhouse `https://boards-api.greenhouse.io/v1/boards/<slug>/jobs`, Lever
   `https://api.lever.co/v0/postings/<slug>?mode=json`, Ashby `https://api.ashbyhq.com/posting-api/job-board/<slug>`,
   SmartRecruiters `https://api.smartrecruiters.com/v1/companies/<slug>/postings`. Keep the slugs you find in `data/ats_slugs.json`.
 - Company careers pages through `browser.py`. Community lists of internships on GitHub, university career pages: leads only.

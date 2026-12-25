@@ -1,7 +1,7 @@
 # Job application agent
 
 This project turns [Claude Code](https://claude.com/claude-code) into an assistant for your internship and job search, on your own computer.
-It finds fresh postings, checks whether you fit, writes a one-page resume and answers from facts you confirmed, and fills in the application forms.
+It looks for fresh postings when you ask, checks whether you fit, writes a one-page resume and answers from facts you confirmed, and fills in the application forms.
 You talk to it in plain sentences and decide whether you or the agent presses Submit.
 
 **Is this for me?**
@@ -16,7 +16,7 @@ You talk to it in plain sentences and decide whether you or the agent presses Su
 
 Step by step, for people who have never opened a terminal. In short:
 1. Install VS Code and the Claude Code extension, and sign in.
-2. **Code → Download ZIP** on this page, unzip it (or `git clone`).
+2. **Code → Download ZIP** on the project's main GitHub page, unzip it (or `git clone`).
 3. In VS Code: **File → Open Folder**.
 4. Tell Claude: *"Read prompts/SETUP_PROMPT.md and set this project up for me."*
 5. Answer its questions, approve your resume, review your first application.
@@ -36,6 +36,8 @@ Open the folder, open the Claude chat, and type:
 | "Update my resume with ..." | adds the fact after a few questions, rebuilds the PDF, shows you the change |
 | "Stop everything." | stops workers and browsers, saves where they were |
 | "Switch to auto-submit." | explains the trade-off, then changes the setting when you confirm |
+
+It works only while VS Code is open and you ask for something; nothing runs in the background.
 
 **A normal day:** 10 minutes in the morning for new postings and open questions, then you do what only you can: tests, interviews, talking to people.
 Once a week say "run the retro" to see what got replies.
@@ -67,7 +69,7 @@ No setting changes these.
 | solve or avoid CAPTCHAs and bot checks | they ask for a human |
 | take tests, assessments or video interviews | they measure you |
 | sign own-work or no-AI statements | only you can |
-| enter date of birth, SSN, passport or ID numbers, bank data | identity theft risk |
+| enter date of birth, SSN, passport, visa or ID numbers, bank data | identity theft risk |
 | pay | real employers do not charge |
 | send email or messages as you | it only drafts |
 | automate sites whose terms forbid it | your account is at stake |
