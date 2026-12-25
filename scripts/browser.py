@@ -111,7 +111,15 @@ def selftest():
     print("browser selftest: OK | submit_mode:", submit_mode())
 
 
+def port_open():
+    import socket
+    with socket.socket() as s:
+        s.settimeout(1); return s.connect_ex(("127.0.0.1", PORT)) == 0
+
+
 def start(show):
+    if port_open():
+        sys.exit(f"a browser is already running on port {PORT}: run `browser.py stop` first (needed to change between hidden and --show)")
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         exe = p.chromium.executable_path
@@ -135,7 +143,12 @@ def start(show):
     cfg.setdefault("credentials_enable_service", False)
     with open(prefs, "w", encoding="utf-8") as f: json.dump(cfg, f)
     subprocess.Popen(args + ["about:blank"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
-    time.sleep(2.5)
+    for _ in range(60):   # a first start on a slow machine can take a while
+        time.sleep(0.5)
+        if port_open(): break
+    else:
+        sys.exit("the browser did not start within 30 seconds: run scripts/doctor.py")
+    time.sleep(1)
     print(f"browser up on 127.0.0.1:{PORT} ({'window' if show else 'headless'}) profile={os.path.basename(PROFILE)}")
 
 
@@ -191,7 +204,7 @@ FIELDS_JS = r"""
     const opts=e.tagName==='SELECT'?[...e.options].slice(0,12).map(o=>o.text).join(' / '):'';
     if((e.type==='radio'||e.type==='checkbox') && e.name && e.name.length<80) lab=lab+' ['+e.name+']';
     return {idx:i, tag:e.tagName.toLowerCase(), type:e.type||'', label:lab.trim().replace(/\s+/g,' ').slice(0,140),
-            required:e.required||e.getAttribute('aria-required')==='true', value:(e.type==='file'?'':e.type==='password'?(e.value?'***':''):(e.type==='checkbox'||e.type==='radio')?(e.checked?'CHECKED':'not checked'):(e.value||'')).slice(0,60), options:opts};
+            required:e.required||e.getAttribute('aria-required')==='true', value:(e.type==='file'?[...e.files].map(f=>f.name).join(', '):e.type==='password'?(e.value?'***':''):(e.type==='checkbox'||e.type==='radio')?(e.checked?'CHECKED':'not checked'):(e.value||'')).slice(0,60), options:opts};
   });
 }"""
 

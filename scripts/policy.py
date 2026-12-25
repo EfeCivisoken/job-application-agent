@@ -95,6 +95,8 @@ def main():
         bad, lanes = problems(policy()), policy()["search"]["lanes"]
         for f in policy()["scoring"]["families"]:
             if f["lane"] not in lanes: print(f"WARN scoring family {f['label']!r} uses lane {f['lane']!r}, which is not in search.lanes")
+        if policy()["apply"]["needs_sponsorship"] is None:
+            print("WARN apply.needs_sponsorship is not set: postings that refuse sponsorship are not filtered out yet")
         print("policy check: OK" if not bad else "policy check FAIL:\n  " + "\n  ".join(bad)); sys.exit(bool(bad))
 
 

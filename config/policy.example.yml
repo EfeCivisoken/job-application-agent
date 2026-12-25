@@ -16,7 +16,7 @@ search:
   grad_year: 2029             # flags summer internships in or after this year
   preferred_locations: ""     # regex, e.g. "chicago|boston|remote"; "" = no preference
   abroad: false               # look outside your home country
-  scan_every: daily           # manual | daily | 12h | 6h: how often to look for fresh postings
+  scan_every: daily           # manual | daily | 12h | 6h: checked when a session starts; nothing runs by itself
 
 apply:
   min_fit: 3                  # 1-5, see modes/evaluate.md
@@ -45,9 +45,6 @@ limits:
 
 outreach:
   drafts: true                # write drafts for you to send; the agent never sends
-
-contact:
-  questions_file: NEEDS_ME.md # everything the agent needs from you, in one batch
 
 scoring:                      # first-pass score by job title: first match wins. Tune these to your lanes.
   families:
